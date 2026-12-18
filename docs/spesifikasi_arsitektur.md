@@ -40,8 +40,11 @@ Simulasi bersifat **non-preemptive**: ketika sebuah perangkat mendapat sinyal iz
 
 ```
 ## 4. Perbandingan Alternatif Desain & Alasan Pilihan
-Kriteria,Alternatif 1: Fixed Priority (Baseline),Alternatif 2: Round-Robin (Pembanding),Desain Usulan: Priority + Aging (Inovasi)
-Prinsip Kerja,Perangkat berprioritas tertinggi yang sedang meminta selalu didahulukan.,Setiap perangkat mendapat giliran secara melingkar (cyclic).,"Berbasis prioritas, tetapi prioritas naik sementara bila waktu tunggu melewati aging_threshold."
-Kelebihan,Logika sangat sederhana; latensi rendah untuk P0_CPU.,Sangat adil; tidak ada risiko starvation.,Responsif untuk P0_CPU saat trafik normal & mencegah starvation saat burst.
-Kelemahan,"Rentan starvation pada perangkat prioritas rendah (P2, P3).",Perangkat kritis seperti P0_CPU harus ikut antre sama rata.,Menambah kompleksitas kecil berupa register/counter waktu tunggu.
-Biaya Logika Relatif,Sangat rendah (komparator prioritas saja).,Rendah (pointer giliran + logika rotasi).,Rendah–sedang (komparator + 1 aging counter per perangkat).
+| Kriteria | Alternatif 1: Fixed Priority (*Baseline*) | Alternatif 2: Round-Robin (*Pembanding*) | Desain Usulan: Priority + Aging (*Inovasi*) |
+| :--- | :--- | :--- | :--- |
+| **Prinsip Kerja** | Perangkat berprioritas tertinggi yang sedang meminta selalu didahulukan. | Setiap perangkat mendapat giliran secara melingkar (*cyclic*). | Berbasis prioritas, tetapi prioritas naik sementara bila waktu tunggu melewati `aging_threshold`. |
+| **Kelebihan** | Logika sangat sederhana; latensi rendah untuk `P0_CPU`. | Sangat adil; tidak ada risiko *starvation*. | Responsif untuk `P0_CPU` saat trafik normal & mencegah *starvation* saat *burst*. |
+| **Kelemahan** | Rentan *starvation* pada perangkat prioritas rendah (`P2`, `P3`). | Perangkat kritis seperti `P0_CPU` harus ikut antre sama rata. | Menambah kompleksitas kecil berupa *register/counter* waktu tunggu. |
+| **Biaya Logika Relatif** | Sangat rendah (komparator prioritas saja). | Rendah (pointer giliran + logika rotasi). | Rendah–sedang (komparator + 1 *aging counter* per perangkat). |
+
+**Alasan Pilihan:** *Priority + Aging* dipilih sebagai desain usulan karena mampu menggabungkan responsivitas *Fixed Priority* dengan jaminan anti-*starvation* seperti *Round-Robin*.
