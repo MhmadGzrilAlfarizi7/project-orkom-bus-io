@@ -38,6 +38,8 @@ Simulasi bersifat **non-preemptive**: ketika sebuah perangkat mendapat sinyal iz
                              SHARED SYSTEM BUS
 =============================================================================
 
+```
+## 4. Perbandingan Alternatif Desain & Alasan Pilihan
 Kriteria,Alternatif 1: Fixed Priority (Baseline),Alternatif 2: Round-Robin (Pembanding),Desain Usulan: Priority + Aging (Inovasi)
 Prinsip Kerja,Perangkat berprioritas tertinggi yang sedang meminta selalu didahulukan.,Setiap perangkat mendapat giliran secara melingkar (cyclic).,"Berbasis prioritas, tetapi prioritas naik sementara bila waktu tunggu melewati aging_threshold."
 Kelebihan,Logika sangat sederhana; latensi rendah untuk P0_CPU.,Sangat adil; tidak ada risiko starvation.,Responsif untuk P0_CPU saat trafik normal & mencegah starvation saat burst.
