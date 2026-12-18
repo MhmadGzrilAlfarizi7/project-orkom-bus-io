@@ -22,6 +22,8 @@ Simulasi bersifat **non-preemptive**: ketika sebuah perangkat mendapat sinyal iz
   - Jumlah kejadian *starvation* (permintaan yang menunggu melebihi batas wajar).
 
 ## 3. Diagram Blok Arsitektur
+
+```text
 +------------------+       Req_0..Req_3       +-----------------------------+
 |  Master Devices  | -----------------------> |        Arbiter Unit         |
 |  - P0: CPU (0)   |                          |                             |
