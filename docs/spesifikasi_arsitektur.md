@@ -48,3 +48,27 @@ Simulasi bersifat **non-preemptive**: ketika sebuah perangkat mendapat sinyal iz
 | **Biaya Logika Relatif** | Sangat rendah (komparator prioritas saja). | Rendah (pointer giliran + logika rotasi). | Rendah–sedang (komparator + 1 *aging counter* per perangkat). |
 
 **Alasan Pilihan:** *Priority + Aging* dipilih sebagai desain usulan karena mampu menggabungkan responsivitas *Fixed Priority* dengan jaminan anti-*starvation* seperti *Round-Robin*.
+
+## 5. Logika Desain *Baseline* (*Fixed Priority Arbitration*)
+Alur keputusan per siklus *clock*:
+1. Tambahkan semua *request* dengan `arrival_cycle == current_cycle` ke antrean tunggu (*pending queue*).
+2. Jika bus sedang **sibuk** (`bus_busy_timer > 0`): kurangi timer sebesar `1`, perangkat aktif tetap memegang `Grant`.
+3. Jika bus sedang **bebas** dan antrean tidak kosong:
+   - Pilih *request* dengan nilai `priority` terkecil (paling tinggi).
+   - Jika prioritas sama, gunakan aturan **FIFO** (`arrival_cycle` lebih kecil, lalu urutan `request_id`).
+   - Berikan `Grant` ke perangkat terpilih selama `duration_cycles`.
+4. Catat `waiting_time = current_cycle - arrival_cycle` untuk *request* yang baru dilayani.
+5. Ulangi hingga semua *request* selesai diproses.
+
+## 6. Asumsi Model & Batas Simulasi
+- Model berjalan dalam satuan siklus diskret (*abstract clock cycle*); tidak merepresentasikan waktu fisik dalam nanodetik.
+- Tidak ada *propagation delay* pada kabel bus maupun *interruption/preemption* di tengah transaksi.
+- Setiap transaksi memiliki ukuran data yang dianggap setara dengan `duration_cycles`.
+
+## 7. Skenario Uji Fungsional (Minimal 6 Skenario)
+1. **Akses tunggal:** Hanya 1 perangkat meminta bus (memastikan *Grant* diberikan tanpa *delay* tambahan).
+2. **Dua perangkat bersamaan:** Uji pemilihan prioritas saat `P0` dan `P2` meminta di siklus yang sama.
+3. **Burst prioritas tinggi (`workload_2`):** Buktikan apakah terjadi *starvation* pada *baseline* dan teratasi pada desain usulan.
+4. **Kondisi *idle*:** Tidak ada *request* masuk pada siklus tertentu (kasus batas: bus harus bebas tanpa *error*).
+5. **Semua perangkat meminta serentak (`workload_3`):** Uji kapasitas antrean saat `P0`–`P3` meminta di siklus `0`.
+6. **Aktivasi batas *aging*:** Verifikasi bahwa perangkat prioritas rendah yang menunggu `>= aging_threshold` otomatis naik prioritas lalu di-*reset* setelah dilayani.
