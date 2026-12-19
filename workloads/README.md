@@ -18,26 +18,21 @@ Semua waktu dalam **siklus abstrak**. Pemuat (`load_workload`) menolak berkas de
 
 ## Daftar workload
 
-| Berkas | Peran | Karakter |
-| :--- | :--- | :--- |
-| `workload_1_balanced.csv` | **Kontrol** | Trafik jarang tanpa kontensi. Semua algoritma harus memberi hasil identik (waktu tunggu 0). |
-| `workload_2_burst_high.csv` | Uji utama | Burst `P0_CPU` berulang. Pada Fixed Priority, `P2` dan `P3` terancam menunggu sangat lama. |
-| `workload_3_heavy_random.csv` | Uji utama | Keempat perangkat meminta serentak di siklus 0, lalu trafik padat. |
-| `workload_4_seeded_random.csv` | Tambahan | Dibangkitkan acak dengan *seed* tetap (42), 30 request, beban mendekati jenuh. |
+| Berkas | Jumlah request | Peran | Karakter |
+| :--- | --: | :--- | :--- |
+| `workload_1_balanced.csv` | 10 | **Kontrol** | Trafik jarang tanpa kontensi. Semua algoritma memberi hasil identik (waktu tunggu 0). |
+| `workload_2_burst_high.csv` | 15 | Uji utama | Burst `P0_CPU` berulang. Pada Fixed Priority, `P2` dan `P3` menunggu sangat lama. |
+| `workload_3_heavy_random.csv` | 16 | Uji utama | Keempat perangkat meminta serentak di siklus 0, lalu trafik padat. |
 
 Perbandingan antar algoritma selalu memakai **berkas yang sama** dan **kondisi awal yang sama** (bus kosong pada siklus 0), sehingga selisih hasil berasal dari algoritma arbitrasi, bukan dari data.
 
-## Membuat ulang workload 4
+## Menambah workload baru
 
-Workload 4 dibangkitkan, bukan ditulis tangan. Perintah berikut menghasilkan berkas yang identik:
+Simpan sebagai `workload_<nomor>_<nama>.csv` di folder ini. `main.py` otomatis memuat semua berkas berpola `workload_*.csv`, lalu jalankan ulang `python src/main.py`. Tes invarian di `test_simulator.py` juga otomatis berlaku untuk berkas baru.
+
+Untuk membuat workload acak yang bisa diulang, tersedia `src/generate_workload.py` (opsional, tidak dipakai pada eksperimen utama):
 
 ```bash
 cd src
 python generate_workload.py --seed 42 --n 30 --out ../workloads/workload_4_seeded_random.csv
 ```
-
-Parameter lain: `--max-gap` (jeda kedatangan acak 0 sampai N siklus, default 5). Durasi transaksi acak 2 sampai 4 siklus, dengan proporsi permintaan `P0` 40%, `P1` 30%, `P2` 15%, dan `P3` 15%.
-
-## Menambah workload baru
-
-Simpan sebagai `workload_<nomor>_<nama>.csv` di folder ini. `main.py` otomatis memuat semua berkas berpola `workload_*.csv`, lalu jalankan ulang `python src/main.py`. Tes invarian di `test_simulator.py` juga otomatis berlaku untuk berkas baru.
