@@ -1,0 +1,7 @@
+workload,algorithm,total_cycles,avg_waiting_time,max_waiting_time,throughput,starvation_count
+workload_1_balanced.csv,fixed_priority,35,0.0,0,0.2857,0
+workload_1_balanced.csv,priority_aging,35,0.0,0,0.2857,0
+workload_2_burst_high.csv,fixed_priority,40,9.67,37,0.375,7
+workload_2_burst_high.csv,priority_aging,40,8.6,16,0.375,10
+workload_3_heavy_random.csv,fixed_priority,44,14.88,33,0.3636,10
+workload_3_heavy_random.csv,priority_aging,44,14.75,28,0.3636,12
