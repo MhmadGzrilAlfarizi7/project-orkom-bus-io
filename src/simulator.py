@@ -24,9 +24,6 @@ class Request:
         return self.start_cycle - self.arrival_cycle
 
 
-# --------------------------------------------------------------------------- #
-# Input
-# --------------------------------------------------------------------------- #
 def load_workload(filepath: str | Path) -> list[Request]:
     """Membaca file CSV workload ke list Request dengan validasi dasar."""
     requests: list[Request] = []
@@ -71,9 +68,6 @@ def _validate(requests: list[Request], algorithm: str, aging_threshold: int,
             raise ValueError(f"{r.request_id}: duration_cycles harus >= 1")
 
 
-# --------------------------------------------------------------------------- #
-# Pemilihan pemenang arbitrasi (satu fungsi per algoritma)
-# --------------------------------------------------------------------------- #
 def _pick_fixed_priority(ready: list[Request]) -> Request:
     return min(ready, key=lambda r: (r.priority, r.arrival_cycle, r.request_id))
 
@@ -103,12 +97,9 @@ def _pick_round_robin(ready: list[Request], device_order: list[str], last_idx: i
         cands = [r for r in ready if r.device_id == dev]
         if cands:
             return min(cands, key=lambda r: (r.arrival_cycle, r.request_id)), idx
-    raise RuntimeError("ready tidak kosong tetapi tidak ada kandidat")  # tidak mungkin terjadi
+    raise RuntimeError("ready tidak kosong tetapi tidak ada kandidat")
 
 
-# --------------------------------------------------------------------------- #
-# Metrik
-# --------------------------------------------------------------------------- #
 def _percentile(values: list[int], pct: float) -> int:
     """Nearest-rank percentile."""
     if not values:
@@ -143,9 +134,6 @@ def _per_device_stats(completed: list[Request]) -> dict[str, dict]:
     }
 
 
-# --------------------------------------------------------------------------- #
-# Simulasi
-# --------------------------------------------------------------------------- #
 def run_simulation(
     requests: list[Request],
     algorithm: str = "fixed_priority",
@@ -161,7 +149,6 @@ def run_simulation(
     """
     _validate(requests, algorithm, aging_threshold, starvation_limit)
 
-    # salin agar objek input tidak termutasi
     not_arrived = sorted(
         (Request(r.request_id, r.device_id, r.priority, r.arrival_cycle, r.duration_cycles)
          for r in requests),
@@ -172,7 +159,7 @@ def run_simulation(
 
     ready: list[Request] = []
     completed: list[Request] = []
-    timeline: list[tuple[int, str]] = []  # (cycle, device_id atau 'IDLE')
+    timeline: list[tuple[int, str]] = []
 
     total_requests = len(not_arrived)
     next_arrival = 0
