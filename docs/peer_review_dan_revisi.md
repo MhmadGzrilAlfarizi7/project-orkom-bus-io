@@ -1,7 +1,5 @@
 # Peer Review dan Revisi Desain
 
-Panduan mewajibkan **dua mahasiswa di luar kelompok** mereview, lalu **minimal satu aspek desain direvisi** berdasarkan hasil eksperimen atau umpan balik, dengan bukti.
-
 ## A. Paket untuk reviewer
 Kirim: `README.md`, `docs/diagram_blok.png`, `docs/spesifikasi_arsitektur.md`, `results/README.md`, dan `results/plot_*.png`. Minta reviewer menjalankan `python -m pytest -v` dan `python main.py`.
 
