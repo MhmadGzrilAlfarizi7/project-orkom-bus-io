@@ -1,6 +1,5 @@
 # Hasil Eksperimen
 
-Dihasilkan otomatis oleh `python src/main.py` (parameter default: `aging_threshold=5`, `starvation_limit=8`). Hasil bersifat deterministik: menjalankan ulang menghasilkan CSV yang sama persis. Satuan waktu adalah **siklus abstrak**, bukan waktu fisik.
 
 ## Isi folder
 
@@ -28,9 +27,6 @@ Dihasilkan otomatis oleh `python src/main.py` (parameter default: `aging_thresho
 | workload_3_heavy_random | fixed_priority | 14.88 | 33 | 33 | 0.6628 | 10 |
 | workload_3_heavy_random | round_robin | 14.75 | 28 | 24 | 0.9806 | 13 |
 | workload_3_heavy_random | priority_aging | 14.75 | 28 | 28 | 0.952 | 12 |
-| workload_4_seeded_random | fixed_priority | 9.63 | 47 | 47 | 0.5638 | 11 |
-| workload_4_seeded_random | round_robin | 9.47 | 32 | 19 | 0.9794 | 15 |
-| workload_4_seeded_random | priority_aging | 9.4 | 22 | 22 | 0.8909 | 16 |
 
 Rata-rata waktu tunggu per perangkat pada `workload_2_burst_high`:
 
@@ -44,16 +40,16 @@ Rata-rata waktu tunggu per perangkat pada `workload_2_burst_high`:
 
 - **Workload 1 adalah kontrol** tanpa kontensi. Semua algoritma memberi hasil identik, sehingga desain usulan tidak merusak kasus normal.
 - **Throughput dan utilisasi bus sama** di semua algoritma, karena simulator tidak membiarkan bus menganggur selama ada antrean. Keduanya dilaporkan di `summary_results.csv` tetapi bukan pembeda desain.
-- **Aging menurunkan waktu tunggu maksimum** dibanding Fixed Priority di workload 2, 3, dan 4 (37→16, 33→28, 47→22). Harganya, rata-rata tunggu `P0_CPU` naik (0,88→6,25 pada workload 2). Ini trade-off utama desain usulan.
-- **Aging menaikkan Jain's fairness** dibanding Fixed Priority di semua workload kontensi. Namun Round-Robin memiliki Jain lebih tinggi di workload 3 (0,9806 vs 0,952) dan workload 4 (0,9794 vs 0,8909). Jain dihitung atas rata-rata tunggu per perangkat dan tidak memperhitungkan perbedaan jumlah request per perangkat.
-- **`starvation_count` (ambang absolut 8) justru naik** pada aging dibanding Fixed Priority (7→10, 10→12, 11→16). Aging memindahkan antrean ke request prioritas tinggi sehingga lebih banyak request melewati ambang. Karena itu bukti anti-starvation memakai `Max tunggu prio. rendah`, tunggu per perangkat, dan Jain, bukan hitungan ini saja.
-- **Round-Robin kompetitif.** Pada workload 2, 3, dan 4 waktu tunggu maksimum prioritas rendahnya sama atau lebih kecil daripada aging. Kelemahannya, Round-Robin tidak menghormati prioritas, sehingga CPU ikut antre (rata-rata tunggu `P0_CPU` 10,0 vs 6,25 di workload 2). Keunggulan aging bukan mutlak: ia mempertahankan prioritas CPU sambil membatasi starvation.
+- **Aging menurunkan waktu tunggu maksimum** dibanding Fixed Priority di workload 2 dan 3 (37→16 dan 33→28). Harganya, rata-rata tunggu `P0_CPU` naik (0,88→6,25 pada workload 2). Ini trade-off utama desain usulan.
+- **Aging menaikkan Jain's fairness** dibanding Fixed Priority di kedua workload kontensi. Namun pada workload 3 Round-Robin memiliki Jain lebih tinggi (0,9806 vs 0,952). Jain dihitung atas rata-rata tunggu per perangkat dan tidak memperhitungkan perbedaan jumlah request per perangkat.
+- **`starvation_count` (ambang absolut 8) justru naik** pada aging dibanding Fixed Priority (7→10 dan 10→12). Aging memindahkan antrean ke request prioritas tinggi sehingga lebih banyak request melewati ambang. Karena itu bukti anti-starvation memakai `Max tunggu prio. rendah`, tunggu per perangkat, dan Jain, bukan hitungan ini saja.
+- **Round-Robin kompetitif.** Pada workload 2 dan 3 waktu tunggu maksimum prioritas rendahnya lebih kecil daripada aging (4 vs 16 dan 24 vs 28). Kelemahannya, Round-Robin tidak menghormati prioritas, sehingga CPU ikut antre (rata-rata tunggu `P0_CPU` 10,0 vs 6,25 di workload 2). Keunggulan aging bukan mutlak: ia mempertahankan prioritas CPU sambil membatasi starvation.
 - **`aging_threshold` adalah parameter trade-off** (lihat `plot_threshold_sweep.png` dan `threshold_sweep.csv`). Nilai kecil lebih adil bagi `P2`/`P3` tetapi memperlambat `P0`. Nilai besar mendekati perilaku Fixed Priority.
 
 ## Batasan
 
 - Semua angka berasal dari simulasi siklus abstrak dan **tidak** boleh diklaim sebagai waktu fisik.
-- Workload berukuran kecil (13–30 request), sehingga hasil menggambarkan pola, bukan statistik umum.
+- Workload berukuran kecil (10, 15, dan 16 request), sehingga hasil menggambarkan pola, bukan statistik umum.
 - Perbandingan Round-Robin dan Priority + Aging bergantung pada workload dan nilai `aging_threshold`.
 
 ## Mengulang eksperimen
