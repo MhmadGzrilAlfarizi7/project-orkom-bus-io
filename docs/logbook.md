@@ -2,6 +2,18 @@
 
 | Nama / NPM | Aktivitas dan hasil |
 | :--- | :--- |
+| Muhamad Gazril Alfarizi / G1A025097 | Mengelola repositori GitHub `project-orkom-bus-io` (cabang `main`), menyelaraskan pembaruan kode dari anggota lain (`simulator.py`, `test_simulator.py`, `main.py`, `plots.py`, `generate_workload.py`), serta menyelesaikan konflik *merge* saat sinkronisasi. |
+| Muhamad Gazril Alfarizi / G1A025097 | Menyiapkan dan menginstal dependensi Python (`pytest`, `matplotlib`, dll.) di lingkungan lokal, lalu menjalankan pengujian fungsional (`python -m pytest src/test_simulator.py`, 27 tes lulus) dan simulasi utama (`python src/main.py`) untuk menghasilkan ulang file CSV dan grafik terbaru di folder `results/`. |
+| Muhamad Gazril Alfarizi / G1A025097 | Merapikan repositori dengan menghapus direktori `src/__pycache__/` dari pelacakan Git agar berkas biner Python tidak ikut tersimpan di GitHub. |
+| Muhamad Gazril Alfarizi / G1A025097 | Memperbarui dokumentasi arsitektur dan berkas pendukung di folder `docs/` (`spesifikasi_arsitektur.md`, `proposal.md`, `diagram_blok.png`, `diagram_blok.py`, `estimasi_biaya_logika.md`, `peer_review_dan_revisi.md`, dan `penggunaan_ai.md`). |
+| Muhamad Gazril Alfarizi / G1A025097 | Menambahkan `workloads/workload_4_seeded_random.csv` (30 *request* acak ber-*seed*) ke repositori, memverifikasi struktur datanya, serta menjalankan ulang pengujian dan simulasi agar hasil di folder `results/` mencakup keempat *workload*. |
+| Muhamad Gazril Alfarizi / G1A025097 | Mengumpulkan, menyimpan, dan mengunggah dua bukti *peer review* dari mahasiswa di luar kelompok (`LEMBAR_PEER_REVIEW_BUS.docx` oleh Aldi Mulya Fajar dan `LEMBAR_PEER_REVIEW_BUS_IO (1).docx` oleh A. Falzan Al Fajri. D) ke `docs/peer_review/` serta memperbarui ringkasan masukan pada `docs/peer_review_dan_revisi.md`. |
+| Muhamad Gazril Alfarizi / G1A025097 | Menyelaraskan kembali repositori lokal dengan pembaruan tim di GitHub (termasuk `laporan/Laporan OARKOM.pdf`, `results/README.md`, dan `workloads/README.md`) melalui *pull*, *merge*, dan *push* ke cabang `main`. |
+
+#
+
+| Nama / NPM | Aktivitas dan hasil |
+| :--- | :--- |
 | Afsha Dwi Shaputra / G1A025101 | Membaca panduan tugas dan menelaah kode awal (`simulator.py`, tes, hasil). Temuan: `starvation_count` justru naik pada aging walau max wait turun, throughput identik antar algoritma, Round-Robin belum diimplementasikan, dan tes skenario 3 dan 6 terlalu lemah. Temuan dijadikan daftar perbaikan (analisis dibantu AI, lalu saya periksa ulang dengan menjalankan kode). |
 | Afsha Dwi Shaputra / G1A025101 | Mengimplementasikan algoritma `round_robin` (pointer giliran dan FIFO per perangkat) di `src/simulator.py`. Hasil: ketiga algoritma dapat dijalankan pada workload yang sama. |
 | Afsha Dwi Shaputra / G1A025101 | Menambah validasi input (algoritma tidak dikenal, `aging_threshold < 1`, durasi/prioritas/arrival tidak valid, ID ganda, CSV rusak). Hasil: input salah ditolak dengan pesan yang jelas. |
