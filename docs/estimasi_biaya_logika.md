@@ -33,6 +33,17 @@
 - Pernyataan awal di spesifikasi, bahwa biaya aging "rendah–sedang", perlu dibaca relatif: terhadap Fixed Priority biayanya jauh lebih besar, tetapi nilai absolutnya tetap kecil (ratusan GE) dibanding bus dan master. Ini bagian dari trade-off: **keadilan dan batas penantian terburuk dibayar dengan logika dan register tambahan.**
 - Pembayaran itu tidak gratis di sisi kinerja juga: rata-rata tunggu `P0_CPU` naik (lihat `results/README.md`).
 
+## Biaya vs manfaat pada workload eksperimen
+Perbandingan antara tambahan logika aging (≈ 8,8× Fixed Priority) dan manfaat yang terukur di simulasi (`aging_threshold = 5`):
+
+| Workload | Max tunggu Fixed → Aging | Penurunan | Tunggu `P0_CPU` Fixed → Aging |
+| :--- | :--- | --: | :--- |
+| `workload_2` | 37 → 16 | 56,8% | 0,88 → 6,25 |
+| `workload_3` | 33 → 28 | 15,2% | 1,0 → 10,8 |
+| `workload_4` | 47 → 22 | 53,2% | 2,31 → 6,46 |
+
+Manfaatnya bervariasi antar workload (15–57%) sementara biaya logikanya tetap. Pada `workload_1` (tanpa kontensi) manfaatnya nol. Ini bahan untuk laporan: aging paling bernilai pada beban yang benar-benar berkontensi, dan hanya satu *seed* acak (workload 4) yang diuji.
+
 ## Opsi hemat (BELUM disimulasikan, jangan diklaim sebagai hasil)
 *Aging kasar*: satu prescaler global (3 FF) yang berdetak tiap T siklus, dan tiap perangkat hanya menyimpan boost level 2 bit yang naik saat prescaler berdetak selama perangkat menunggu. Perkiraan: ≈ 15 FF (90 GE) + ≈ 92 GE logika ≈ **182 GE**. Perilakunya berbeda dari model sekarang (waktu menunggu diukur terhadap detak global, bukan terhadap kedatangan request), jadi harus dimodelkan dan dibandingkan dulu sebelum dijadikan klaim. Ini kandidat yang baik untuk **revisi desain** bila kelompok ingin mengurangi biaya.
 
