@@ -1,43 +1,23 @@
-# Peer Review dan Revisi Desain
-
-## A. Paket untuk reviewer
-Kirim: `README.md`, `docs/diagram_blok.png`, `docs/spesifikasi_arsitektur.md`, `results/README.md`, dan `results/plot_*.png`. Minta reviewer menjalankan `python -m pytest -v` dan `python main.py`.
-
-### Formulir review (isi oleh reviewer)
-| Pertanyaan | Jawaban |
-| :--- | :--- |
-| Nama / NPM / kelompok reviewer | |
-| Apakah kode bisa dijalankan mengikuti README? Kendala apa? | |
-| Apakah tujuan workload dan asumsi model jelas? | |
-| Apakah klaim di `results/README.md` didukung data (tabel/grafik)? Ada klaim yang meragukan? | |
-| Apakah trade-off (CPU lebih lambat vs prioritas rendah lebih adil) dijelaskan wajar? | |
-| Satu kelemahan desain/eksperimen yang paling penting | |
-| Satu saran konkret | |
-| Skor 1–4: kejelasan / ketepatan teknis / orisinalitas | |
-
-**Bukti:** simpan tangkapan layar atau berkas jawaban reviewer di `docs/peer_review/` (mis. `review_1.md`, `review_2.md`).
-
 ### Catatan pelaksanaan
-| Reviewer | Tanggal | Cara (WA/tatap muka/GitHub issue) | Bukti |
+| Reviewer | Tanggal | Skor | Bukti |
 | :--- | :--- | :--- | :--- |
-| 1. **[ISI]** | | | |
-| 2. **[ISI]** | | | |
+| 1. A. Falzan Al Fajri. D (Informatika) | 19 Desember 2026 | 28/30 | `docs/peer_review/LEMBAR_PEER_REVIEW_BUS_IO (1).docx` |
+| 2. Aldi Mulya Fajar (Informatika) | 20 Desember 2026 | 27/30 | `docs/peer_review/LEMBAR_PEER_REVIEW_BUS.docx` |
 
-## B. Kandidat revisi (pilih satu atau lebih berdasarkan **bukti**, jangan dipilih karena terlihat bagus)
-| Kandidat | Dasar bukti | Cara menguji |
-| :--- | :--- | :--- |
-| Ubah `aging_threshold` default dari 5 ke nilai lain | `results/threshold_sweep.csv`: threshold kecil menurunkan max wait prioritas rendah tetapi menaikkan tunggu `P0` | Jalankan `python main.py --aging-threshold N` dan bandingkan `summary_results.csv` sebelum/sesudah |
-| Batasi boost (mis. boost maksimum 1–2 level) agar `P0` tetap lebih terlindungi | Rata-rata tunggu `P0` naik ≈ 7× (workload 2) hingga ≈ 11× (workload 3) pada aging | Tambah parameter `max_boost` di `_effective_priority`, tambah tes, ulangi eksperimen |
-| Aging kasar dengan prescaler global (lebih murah) | `estimasi_biaya_logika.md`: aging ≈ 9× biaya Fixed | Modelkan, bandingkan kinerja dan biaya |
-| Ganti metrik starvation | `starvation_count` naik walau max wait turun | Definisikan ulang, laporkan hasil lama dan baru, jelaskan alasannya |
+### Ringkasan Masukan Reviewer
 
-## C. Log revisi (isi setelah revisi dilakukan)
-| Item | Isi |
-| :--- | :--- |
-| Aspek yang direvisi | **[ISI]** |
-| Alasan / bukti pemicu (sebut file & angka) | **[ISI]** |
-| Perubahan kode/dokumen (commit/hash) | **[ISI]** |
-| Metrik **sebelum** | **[ISI]** |
-| Metrik **sesudah** | **[ISI]** |
-| Trade-off yang muncul | **[ISI]** |
-| Apakah tes masih lulus? | **[ISI]** |
+#### Reviewer 1: A. Falzan Al Fajri. D (19 Desember 2026) — 28/30
+* **Yang sudah baik:** Struktur proyek lengkap dan transparan (diagram blok, proposal, spesifikasi, dan estimasi biaya tersedia). Tiga algoritma (`Fixed Priority`, `Round-Robin`, dan `Priority Aging`) diimplementasikan terpisah dengan validasi ketat, seluruh 27 tes `pytest` lulus, serta analisis *trade-off* jujur (termasuk kenaikan `starvation_count`, daya saing `Round-Robin`, *throughput* yang identik, dan estimasi biaya manual).
+* **Perlu diperbaiki:**
+  * Beberapa berkas yang dirujuk belum ada di arsip ZIP saat review: `workloads/workload_4_seeded_random.csv`, `README.md` utama, dan `requirements.txt`.
+  * Inkonsistensi penamaan `Workload_3_heavy_random.csv` vs `workload_3_heavy_random.csv` serta keterangan jumlah *request* di README (tertulis 13–30, padahal *workload* 1–3 berisi 10, 15, dan 16 *request*).
+  * Baru ada satu *workload* acak (`seed 42`) dan `docs/peer_review_dan_revisi.md` masih berisi `[ISI]`.
+* **Saran konkret:** Lengkapi berkas yang hilang, jalankan ulang `python main.py` agar `results/` memuat 4 *workload* yang konsisten, tambahkan beberapa *seed* *workload* acak (mis. 5 *seed*), isi bukti *peer review* dan lakukan minimal satu revisi desain beserta metrik sebelum/sesudah, serta pertimbangkan sintesis biaya dengan Yosys/Logisim.
+
+#### Reviewer 2: Aldi Mulya Fajar (20 Desember 2026) — 27/30
+* **Yang sudah baik:** Struktur program rapi dengan pemisahan modul (`simulator.py`, `main.py`, `generate_workload.py`, `test_simulator.py`), perbandingan tiga algoritma jelas, fitur *Priority Aging* menarik, hasil eksperimen disajikan dalam CSV dan grafik yang informatif, serta seluruh 27 tes berhasil lulus.
+* **Perlu diperbaiki:**
+  * Belum ada `README.md` di folder utama dan file `requirements.txt` tidak ditemukan di dalam arsip ZIP.
+  * Validasi input pada `load_workload()` belum membatasi `device_id` ke empat perangkat spesifikasi dan belum membatasi `priority` pada rentang `0–3`.
+  * Interpretasi `fairness` dan `starvation_count` (yang bisa naik pada *Priority Aging* walau waktu tunggu maksimum turun) perlu ditonjolkan juga di ringkasan laporan.
+* **Saran konkret:** Tambahkan `README.md` di folder utama (deskripsi, struktur folder, versi Python, dependensi, perintah menjalankan program/tes), perketat validasi `device_id` dan rentang `priority` beserta tesnya, serta perjelas arti tiap metrik di bagian hasil.
