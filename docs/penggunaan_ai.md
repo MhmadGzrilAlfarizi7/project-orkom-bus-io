@@ -39,7 +39,7 @@ Bagian| Peran AI
 Pemahaman proyek| Membantu memahami tujuan dan struktur proyek simulasi bus.
 Dokumentasi| Membantu menyusun kalimat dan merapikan penjelasan dokumentasi proyek.
 Pemahaman hasil simulasi| Membantu memahami hasil keluaran dan proses pengujian program.
-Pengelolaan GitHub| Memberikan panduan mengenai cara mengunggah, mengedit, dan menyimpan file ke repository GitHub.
+Pengelolaan GitHub| Memberikan panduan cara mengunggah, mengedit, dan menyimpan file ke repository GitHub.
 Pemeriksaan dokumen| Membantu memeriksa susunan dan kelengkapan dokumentasi sebelum dikumpulkan.
 
 ## 3. Verifikasi oleh pengguna
