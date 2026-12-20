@@ -1,4 +1,4 @@
-# Dokumentasi Penggunaan AI Generatif
+# Dokumentasi Penggunaan AI Generatif (Anggota 2)
 
 ## 1. Alat yang digunakan
 | Alat | Digunakan oleh | Untuk apa |
@@ -17,4 +17,4 @@
 | `docs/spesifikasi_arsitektur.md`, `docs/proposal.md` (bagian pembaruan), README root, README `workloads/` dan `results/` | Menulis draf dan menyelaraskan dengan kode dan hasil |
 | `docs/diagram_blok.png` dan `diagram_blok.py` | Membuat gambar dan skrip |
 | `docs/estimasi_biaya_logika.md` | Menyusun estimasi manual (belum disintesis) |
-| Kerangka `docs/penggunaan_ai.md`, `peer_review_dan_revisi.md`, `logbook.md` dan draf isi logbook | Menulis kerangka dan draf | **[ISI: logbook final saya periksa dan sesuaikan dengan pekerjaan nyata]** 
+| Kerangka `docs/penggunaan_ai.md`, `peer_review_dan_revisi.md`, `logbook.md` dan draf isi logbook | Menulis kerangka dan draf |
