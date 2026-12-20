@@ -12,3 +12,17 @@
 | Afsha Dwi Shaputra / G1A025101 | Verifikasi model: mematikan aging sementara dan memastikan tes 3 dan 6 gagal, menjalankan ulang `python main.py` dan mencocokkan CSV (hasil deterministik), serta mencocokkan perilaku Fixed Priority dan aging dengan versi kode lama. |
 | Afsha Dwi Shaputra / G1A025101 | Menjalankan eksperimen kinerja pada 4 workload dan membaca hasilnya bersama Anggota 3. Temuan: aging menurunkan max wait (37→16, 33→28, 47→22) dengan harga tunggu `P0_CPU` naik, dan Round-Robin kompetitif untuk prioritas rendah. |
 | Afsha Dwi Shaputra / G1A025101 | Memperbarui dokumen teknis bersama anggota lain (`spesifikasi_arsitektur.md`, README `workloads/` dan `results/`) agar sesuai dengan kode dan hasil 4 workload. |
+
+#
+
+| Nama / NPM | Aktivitas dan hasil |
+| :--- | :--- |
+| Widad Abrar Ramadhan / G1A025111 | Menjalankan eksperimen kinerja untuk tiga algoritma arbitrasi (Fixed Priority, Round-Robin, Priority + Aging) pada 4 workload dengan kondisi awal yang sama. Hasil: berkas CSV ringkasan, per perangkat, per request, dan timeline di folder `results/`. |
+| Widad Abrar Ramadhan / G1A025111 | Menyusun tabel metrik dan membandingkan hasil antar algoritma: rata-rata, maksimum, dan p95 waktu tunggu, Jain's fairness, utilisasi bus, serta waktu tunggu per perangkat. Hasil: tabel perbandingan yang dipakai di laporan dan README hasil. |
+| Widad Abrar Ramadhan / G1A025111 | Menganalisis trade-off desain usulan. Temuan: aging menurunkan waktu tunggu maksimum (37→16, 33→28, 47→22) tetapi menaikkan rata-rata tunggu `P0_CPU`, dan Round-Robin kompetitif untuk perangkat prioritas rendah. |
+| Widad Abrar Ramadhan / G1A025111 | Menganalisis metrik `starvation_count` yang justru naik pada aging dan memakai `max_wait_low_priority`, tunggu per perangkat, dan Jain sebagai bukti utama, dengan hitungan lama tetap dilaporkan. |
+| Widad Abrar Ramadhan / G1A025111 | Membaca hasil sweep `aging_threshold` (1–20) dan kurva trade-off antara tunggu `P0` dan tunggu maksimum prioritas rendah sebagai dasar pemilihan nilai threshold. |
+| Widad Abrar Ramadhan / G1A025111 | Mengirim paket project ke dua mahasiswa di luar kelompok untuk peer review dan mengumpulkan umpan balik tertulis. |
+| Widad Abrar Ramadhan / G1A025111 | Memilih dan melakukan revisi desain berdasarkan bukti eksperimen dan umpan balik, lalu membandingkan metrik sebelum dan sesudah revisi serta mencatat trade-off yang muncul. |
+| Widad Abrar Ramadhan / G1A025111 | Menyusun laporan kelompok (5–8 halaman): workload, asumsi, alternatif desain, diagram, implementasi, inovasi, hasil uji, metrik, trade-off, revisi, dan referensi. |
+| Widad Abrar Ramadhan / G1A025111 | Menyusun slide presentasi (maksimal 8 slide) untuk paparan 5 menit, dan menyiapkan alur demo simulasi. |
