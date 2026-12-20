@@ -23,6 +23,16 @@ Simulasi bersifat **non-preemptive**: ketika sebuah perangkat mendapat sinyal iz
   - Sweep `aging_threshold` (kurva trade-off) → `results/threshold_sweep.csv`.
   - Grafik: `results/plot_*.png`.
 
+### 2a. Workload Eksperimen
+Seluruh algoritma dijalankan pada **empat workload yang sama** dengan kondisi awal yang sama (bus kosong pada siklus 0).
+
+| Workload | Request | Peran | Karakter |
+| :--- | --: | :--- | :--- |
+| `workload_1_balanced.csv` | 10 | **Kontrol** | Trafik jarang tanpa kontensi. Semua algoritma harus identik (tunggu 0). |
+| `workload_2_burst_high.csv` | 15 | Uji kontensi | *Burst* `P0_CPU` berulang; `P2`/`P3` terancam menunggu lama pada *Fixed Priority*. |
+| `workload_3_heavy_random.csv` | 16 | Uji kontensi | Keempat perangkat meminta serentak di siklus 0, lalu trafik padat. |
+| `workload_4_seeded_random.csv` | 30 | Uji kontensi (acak) | Dibangkitkan dengan *seed* 42 (`src/generate_workload.py`), beban mendekati jenuh; proporsi permintaan `P0` 40%, `P1` 30%, `P2` 15%, `P3` 15%, durasi acak 2–4 siklus. Dapat dibuat ulang persis. |
+
 ## 3. Diagram Blok Arsitektur
 
 ![Diagram blok arsitektur arbitrasi bus](diagram_blok.png)
@@ -55,7 +65,7 @@ Simulasi bersifat **non-preemptive**: ketika sebuah perangkat mendapat sinyal iz
 
 **Alasan Pilihan (hipotesis awal):** *Priority + Aging* dipilih sebagai desain usulan karena diharapkan menggabungkan responsivitas *Fixed Priority* dengan jaminan anti-*starvation* seperti *Round-Robin*.
 
-**Temuan eksperimen (lihat `results/README.md`):** aging memang membatasi penantian terburuk dibanding *Fixed Priority* dan menaikkan *fairness*, tetapi (a) rata-rata tunggu `P0_CPU` naik, (b) *Round-Robin* memberi batas tunggu prioritas rendah yang sama baik atau lebih baik pada workload kontensi, dan (c) biaya logika aging jauh lebih besar. Jadi aging unggul untuk menjaga prioritas CPU sambil membatasi starvation, bukan unggul secara mutlak. Parameter `aging_threshold` mengatur titik trade-off.
+**Temuan eksperimen (lihat `results/README.md`, workload 2, 3, dan 4):** aging memang membatasi penantian terburuk dibanding *Fixed Priority* (37 → 16, 33 → 28, 47 → 22 siklus) dan menaikkan *fairness* (Jain 0,667 → 0,901, 0,663 → 0,952, 0,564 → 0,891), tetapi (a) rata-rata tunggu `P0_CPU` naik (0,88 → 6,25, 1,0 → 10,8, 2,31 → 6,46), (b) *Round-Robin* memberi batas tunggu prioritas rendah yang lebih kecil pada ketiga workload (4, 24, 19 vs 16, 28, 22 siklus) dan Jain yang lebih tinggi pada workload 3 dan 4, dan (c) biaya logika aging jauh lebih besar. Jadi aging unggul untuk menjaga prioritas CPU sambil membatasi starvation, bukan unggul secara mutlak. Parameter `aging_threshold` mengatur titik trade-off.
 
 ## 5. Logika Desain *Baseline* (*Fixed Priority Arbitration*)
 Alur keputusan per siklus *clock*:
@@ -88,7 +98,9 @@ Pemenang = `eff_priority` terkecil; seri diselesaikan dengan `arrival_cycle` lal
 - Tidak ada *propagation delay* pada kabel bus maupun *interruption/preemption* di tengah transaksi.
 - Setiap transaksi memiliki ukuran data yang dianggap setara dengan `duration_cycles`.
 - Simulator *work-conserving*: bus tidak idle selama ada request menunggu. Akibatnya `total_cycles`, `throughput`, dan `bus_utilization` **identik** antar algoritma pada workload yang sama; ketiganya dilaporkan, tetapi bukan pembeda desain.
-- Workload 1 adalah **kontrol** tanpa kontensi (semua algoritma memberi hasil sama); workload 2–4 yang membedakan desain. Workload 4 dibangkitkan dengan *seed* tetap (`src/generate_workload.py`, seed 42).
+- Workload 1 adalah **kontrol** tanpa kontensi (semua algoritma memberi hasil sama); workload 2, 3, dan 4 yang membedakan desain.
+- Workload 4 dibangkitkan dengan *seed* tetap 42 (`python generate_workload.py --seed 42 --n 30 --out ../workloads/workload_4_seeded_random.csv`) dan hanya satu *seed*; kesimpulan dari workload ini menggambarkan pola, bukan statistik umum.
+- Workload kecil (10–30 request); hasil tidak boleh digeneralisasi ke sistem nyata.
 
 ## 7. Skenario Uji Fungsional
 Seluruh tes ada di `src/test_simulator.py` (`python -m pytest -v`).
@@ -108,7 +120,8 @@ Seluruh tes ada di `src/test_simulator.py` (`python -m pytest -v`).
 | 11 | **Workload kosong** | Tidak error; metrik nol. |
 | 12 | **Threshold sangat besar** | Aging tidak pernah aktif, hasil identik *Fixed Priority*. |
 | 13 | **Monotonisitas threshold** | Threshold kecil tidak memperburuk *max wait* prioritas rendah. |
-| — | **Invarian** (semua workload × algoritma) | Tidak ada transaksi tumpang tindih, `start ≥ arrival`, semua request selesai sekali, jumlah siklus sibuk = total durasi. |
+| — | **Invarian** (4 workload × 3 algoritma = 12 kombinasi) | Tidak ada transaksi tumpang tindih, `start ≥ arrival`, semua request selesai sekali, jumlah siklus sibuk = total durasi, total siklus identik antar algoritma. |
+| — | **Determinisme dan *seed*** | Simulasi menghasilkan *timeline* yang sama pada dua kali jalan; generator workload dengan *seed* sama menghasilkan data yang sama, *seed* berbeda menghasilkan data berbeda (dasar reproduksibilitas `workload_4`). |
 | — | **Validasi input** | Algoritma/threshold/durasi/prioritas/ID tidak valid dan CSV rusak ditolak. |
 
 ## 8. Definisi Metrik
@@ -120,3 +133,21 @@ Seluruh tes ada di `src/test_simulator.py` (`python -m pytest -v`).
 | `max_wait_low_priority` | Waktu tunggu maksimum request dengan `priority >= 2` (`P2`, `P3`). **Metrik utama untuk bukti anti-starvation** (batas atas penantian terburuk). |
 | `jain_fairness` | Indeks Jain atas rata-rata waktu tunggu per perangkat: 1 = merata, 1/n = sangat timpang. *Keterbatasan:* tidak memperhitungkan perbedaan jumlah request per perangkat. |
 | `starvation_count` | Jumlah request dengan tunggu ≥ `starvation_limit` (default 8). Ambang **absolut dan arbitrer**; pada beban jenuh, aging memindahkan antrean ke request prioritas tinggi sehingga hitungan ini dapat **naik** walaupun *max wait* turun. Dilaporkan apa adanya, tetapi tidak dipakai sendirian sebagai bukti. |
+
+## 9. Ringkasan Hasil (aging_threshold = 5)
+Angka lengkap dan cara membacanya ada di `results/README.md`. Ringkasan untuk workload kontensi:
+
+| Workload | Metrik | Fixed Priority | Round-Robin | Priority + Aging |
+| :--- | :--- | --: | --: | --: |
+| `workload_2` | Max tunggu / max tunggu prio. rendah | 37 / 37 | 15 / 4 | 16 / 16 |
+| | Jain | 0,667 | 0,757 | 0,901 |
+| | Tunggu rata-rata `P0_CPU` | 0,88 | 10,0 | 6,25 |
+| `workload_3` | Max tunggu / max tunggu prio. rendah | 33 / 33 | 28 / 24 | 28 / 28 |
+| | Jain | 0,663 | 0,981 | 0,952 |
+| | Tunggu rata-rata `P0_CPU` | 1,0 | 15,4 | 10,8 |
+| `workload_4` | Max tunggu / max tunggu prio. rendah | 47 / 47 | 32 / 19 | 22 / 22 |
+| | Jain | 0,564 | 0,979 | 0,891 |
+| | Tunggu rata-rata `P0_CPU` | 2,31 | 10,62 | 6,46 |
+
+Pada `workload_1` (kontrol) semua metrik tunggu bernilai 0 dan Jain bernilai 1 untuk ketiga algoritma.
+
