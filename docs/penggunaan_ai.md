@@ -33,6 +33,15 @@
 | `docs/estimasi_biaya_logika.md` | Menyusun estimasi manual (belum disintesis). |
 | Kerangka `docs/penggunaan_ai.md`, `peer_review_dan_revisi.md`, `logbook.md` dan draf isi logbook | Menulis kerangka dan draf. |
 
+## C. Penggunaan AI oleh Widad Abrar Ramadhan (G1A025111)
+
+Bagian| Peran AI
+Pemahaman proyek| Membantu memahami tujuan dan struktur proyek simulasi bus.
+Dokumentasi| Membantu menyusun kalimat dan merapikan penjelasan dokumentasi proyek.
+Pemahaman hasil simulasi| Membantu memahami hasil keluaran dan proses pengujian program.
+Pengelolaan GitHub| Memberikan panduan mengenai cara mengunggah, mengedit, dan menyimpan file ke repository GitHub.
+Pemeriksaan dokumen| Membantu memeriksa susunan dan kelengkapan dokumentasi sebelum dikumpulkan.
+
 ## 3. Verifikasi oleh pengguna
 * Perintah Git, pengujian `pytest`, dan simulasi `main.py` dijalankan dan diverifikasi langsung oleh anggota kelompok pada lingkungan lokal serta dicek kembali tampilannya pada repositori GitHub.
 * Ringkasan *peer review*, entri `logbook.md`, dan isi `penggunaan_ai.md` diperiksa ulang sebelum disimpan ke repositori.
